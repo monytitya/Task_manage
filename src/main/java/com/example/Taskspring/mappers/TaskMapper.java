@@ -34,11 +34,7 @@ public class TaskMapper {
         dto.setDateline(task.getDateline());
         dto.setStatus(task.getStatus());
         dto.setImage(task.getImage());
-
-        if (task.getImage() != null) {
-            dto.setUrlimage("http://localhost:8080/" + task.getImage());
-        }
-
+        dto.setUrlimage("http://localhost:8080/" + task.getImage());
         dto.setCreated_at(task.getCreated_at());
         dto.setUpdated_at(task.getUpdated_at());
 

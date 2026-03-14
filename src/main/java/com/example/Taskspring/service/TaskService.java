@@ -5,7 +5,6 @@ import com.example.Taskspring.dto.task.TaskResponseDTO;
 import com.example.Taskspring.mappers.TaskMapper;
 import com.example.Taskspring.models.TaskModel;
 import com.example.Taskspring.repository.TaskRepository;
-
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -42,5 +41,13 @@ public class TaskService {
         TaskModel savedTask = taskRepository.save(task);
 
         return TaskMapper.toResponse(savedTask);
+    }
+
+    public static TaskResponseDTO saveTask(TaskRequestDTO taskRequestDTO) {
+        throw new UnsupportedOperationException("Unimplemented method 'saveTask'");
+    }
+
+    public TaskResponseDTO createTask(TaskRequestDTO taskRequestDTO) {
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 }

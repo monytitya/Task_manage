@@ -3,9 +3,9 @@ package com.example.Taskspring.controller;
 import com.example.Taskspring.dto.task.TaskRequestDTO;
 import com.example.Taskspring.dto.task.TaskResponseDTO;
 import com.example.Taskspring.service.TaskService;
-import lombok.RequiredArgsConstructor;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
-
+import jakarta.validation.Valid;
 import java.io.IOException;
 
 @RestController
@@ -18,8 +18,9 @@ public class TaskController {
         this.taskService = taskService;
     }
 
-    @PostMapping
-    public TaskResponseDTO create(@ModelAttribute TaskRequestDTO request) throws IOException {
-        return taskService.create(request);
+    @PostMapping(value = "/create", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public TaskResponseDTO create(@ModelAttribute @Valid TaskRequestDTO taskRequestDTO) throws IOException {
+        // This calls your service to handle the file saving and DB storage
+        return taskService.createTask(taskRequestDTO);
     }
 }

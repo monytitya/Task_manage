@@ -1,25 +1,33 @@
 package com.example.Taskspring.dto.task;
 
 import com.example.Taskspring.enums.TaskStatus;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.multipart.MultipartFile;
 import java.time.LocalDateTime;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
 public class TaskRequestDTO {
 
     private String task;
     private String des;
+
+    @DateTimeFormat(pattern = "yyyy-MM-dd['T'HH:mm:ss]")
     private LocalDateTime dateline;
+
     private TaskStatus status;
 
     private MultipartFile image;
+
+    public TaskRequestDTO() {
+    }
+
+    // Full Constructor
+    public TaskRequestDTO(String task, String des, LocalDateTime dateline, TaskStatus status, MultipartFile image) {
+        this.task = task;
+        this.des = des;
+        this.dateline = dateline;
+        this.status = status;
+        this.image = image;
+    }
 
     public String getTask() {
         return task;
@@ -60,5 +68,4 @@ public class TaskRequestDTO {
     public void setImage(MultipartFile image) {
         this.image = image;
     }
-
 }
