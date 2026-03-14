@@ -1,20 +1,64 @@
 package com.example.Taskspring.dto.task;
 
-import java.time.LocalDateTime;
 import com.example.Taskspring.enums.TaskStatus;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import org.springframework.web.multipart.MultipartFile;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class TaskRequestDTO {
+
     private String task;
-    private String description;
-
-    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    private LocalDateTime deadline;
-
+    private String des;
+    private LocalDateTime dateline;
     private TaskStatus status;
-    private String imageUrl;
+
+    private MultipartFile image;
+
+    public String getTask() {
+        return task;
+    }
+
+    public void setTask(String task) {
+        this.task = task;
+    }
+
+    public String getDes() {
+        return des;
+    }
+
+    public void setDes(String des) {
+        this.des = des;
+    }
+
+    public LocalDateTime getDateline() {
+        return dateline;
+    }
+
+    public void setDateline(LocalDateTime dateline) {
+        this.dateline = dateline;
+    }
+
+    public TaskStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(TaskStatus status) {
+        this.status = status;
+    }
+
+    public MultipartFile getImage() {
+        return image;
+    }
+
+    public void setImage(MultipartFile image) {
+        this.image = image;
+    }
+
 }

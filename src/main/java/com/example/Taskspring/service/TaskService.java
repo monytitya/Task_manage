@@ -1,17 +1,46 @@
-package com.example.Taskspring.service; // Must be "service"
+package com.example.Taskspring.service;
 
+import com.example.Taskspring.dto.task.TaskRequestDTO;
+import com.example.Taskspring.dto.task.TaskResponseDTO;
+import com.example.Taskspring.mappers.TaskMapper;
 import com.example.Taskspring.models.TaskModel;
-import java.util.List;
-import java.util.Optional;
+import com.example.Taskspring.repository.TaskRepository;
 
-public interface TaskService {
-    TaskModel createTask(TaskModel task);
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
-    List<TaskModel> getAllTasks();
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.UUID;
 
-    Optional<TaskModel> getTaskById(Long id);
+@Service
+public class TaskService {
 
-    TaskModel updateTask(Long id, TaskModel taskDetails);
+    private final TaskRepository taskRepository;
 
-    void deleteTask(Long id);
+    public TaskService(TaskRepository taskRepository) {
+        this.taskRepository = taskRepository;
+    }
+
+    public TaskResponseDTO create(TaskRequestDTO dto) throws IOException {
+
+        TaskModel task = TaskMapper.toEntity(dto);
+        MultipartFile file = dto.getImage();
+        if (file != null && !file.isEmpty()) {
+
+            String fileName = UUID.randomUUID().toString() + "_" + file.getOriginalFilename();
+
+            Path uploadPath = Paths.get("uploads");
+            if (!Files.exists(uploadPath)) {
+                Files.createDirectories(uploadPath);
+            }
+            Files.copy(file.getInputStream(), uploadPath.resolve(fileName));
+            task.setImage("uploads/" + fileName);
+        }
+        TaskModel savedTask = taskRepository.save(task);
+
+        return TaskMapper.toResponse(savedTask);
+    }
 }
