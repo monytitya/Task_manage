@@ -1,8 +1,8 @@
-package com.example.Taskspring.dto;
+package com.example.Taskspring.dto.task;
 
 import java.time.LocalDateTime;
 import com.example.Taskspring.enums.TaskStatus;
-import org.springframework.web.multipart.MultipartFile; // <--- MAKE SURE THIS IS HERE
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,8 +11,10 @@ import lombok.Setter;
 public class TaskRequestDTO {
     private String task;
     private String description;
+
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime deadline;
+
     private TaskStatus status;
     private String imageUrl;
-    private MultipartFile image; // This requires the import above
 }

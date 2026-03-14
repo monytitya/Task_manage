@@ -1,6 +1,7 @@
 package com.example.Taskspring.controller;
 
 import com.example.Taskspring.dto.TaskDto;
+import com.example.Taskspring.dto.task.TaskRequestDTO;
 import com.example.Taskspring.models.TaskModel;
 import com.example.Taskspring.service.TaskService;
 import com.example.Taskspring.mappers.TaskMapper;
@@ -20,9 +21,18 @@ public class TaskController {
     private final TaskService taskService;
     private final TaskMapper taskMapper;
 
+    public TaskController() {
+        this.taskService = null;
+        this.taskMapper = null;
+    }
+
     @PostMapping
-    public ResponseEntity<TaskDto> createTask(@RequestBody TaskModel taskModel) {
+    public ResponseEntity<TaskDto> createTask(@RequestBody TaskRequestDTO taskRequestDTO) {
+
+        TaskModel taskModel = taskMapper.toEntity(taskRequestDTO);
+
         TaskModel savedTask = taskService.createTask(taskModel);
+
         return new ResponseEntity<>(taskMapper.toDto(savedTask), HttpStatus.CREATED);
     }
 
@@ -42,23 +52,9 @@ public class TaskController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<TaskDto> updateTask(@PathVariable Long id, @RequestBody TaskModel taskDetails) {
-        try {
-            TaskModel updatedTask = taskService.updateTask(id, taskDetails);
-            return ResponseEntity.ok(taskMapper.toDto(updatedTask));
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
-    }
-
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTask(@PathVariable Long id) {
-        try {
-            taskService.deleteTask(id);
-            return ResponseEntity.noContent().build();
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+        taskService.deleteTask(id);
+        return ResponseEntity.noContent().build();
     }
 }

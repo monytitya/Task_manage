@@ -1,51 +1,45 @@
 package com.example.Taskspring.entity;
 
+import java.time.LocalDateTime;
+import com.example.Taskspring.enums.TaskStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import java.time.LocalDateTime;
-
 @Entity
-@Table(name = "tasks")
-@Data
+@Table(name = "task", schema = "taskmanage")
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class TaskModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
     private String task;
 
-    @Column(nullable = false)
+    @Column(name = "description")
     private String description;
 
-    @Column(nullable = false)
+    @Column(name = "deadline")
     private LocalDateTime deadline;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private Status status;
+    private TaskStatus status;
 
-    @Column
-    private String image; // can be null if no image
+    @Column(name = "image_url")
+    private String imageUrl;
+
+    private String image;
 
     @CreationTimestamp
-    @Column(updatable = false)
+    @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
-
-    // Enum for task status
-    public enum Status {
-        PENDING,
-        IN_PROGRESS,
-        COMPLETED
-    }
 }
